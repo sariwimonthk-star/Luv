@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day My Love 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffcce6 0%, #ffe6f2 50%, #e6f3ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            color: #ff9999;
+            font-size: 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 1rem 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            color: #ff66b3;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.3);
+        }
+
+        .love-message {
+            color: #666699;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 2rem 0;
+            font-style: italic;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 153, 153, 0.7);
+            animation: float 6s ease-in-out infinite;
+            font-size: 1.5rem;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .button {
+            background: linear-gradient(45deg, #ffb3d9, #ff99cc);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 153, 204, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 153, 204, 0.4);
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffb3d9, #ffcceb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            box-shadow: 0 10px 30px rgba(255, 179, 217, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .photo-frame::before {
+            content: "💕";
+            font-size: 4rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .date {
+            color: #9999cc;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .love-message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Luv u Babe💕</h1>
+        
+        <div class="photo-frame">
+        </div>
+        
+        <div class="love-message">
+            สุขสันต์วันวาเลนไทน์งับ<br>
+            อยากจะบอกว่ารักอ้วนมากๆ เลยนะ<br>
+            ขอบคุณที่อยู่เคียงข้างกันมาตลอด<br>
+            ขอบคุฯที่ทำหลายๆอย่างให้โดยไม่ต้องร้องขอ<br>
+            ขอบคุณที่ยังรักเด็กดื้อคนนี้<br><br>
+            
+            รักษมากรนะคะ 💖
+        </div>
+        
+        <button class="button" onclick="showMoreLove()">คลิกเพื่อรับความรักเพิ่มเติม</button>
+        
+        <div class="date">14 February 2026</div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function showMoreLove() {
+            const messages = [
+                "แฟนคือคนที่หนูรักที่สุดในโลก 🌍",
+                "ทุกนาทีที่อยู่กับแฟนคือความสุขของหนู 😽",
+                "แฟนคือดวงดาวที่ส่องแสงในชีวิตหนู ⭐",
+                "รักแฟนตลอดไป ไม่ว่าจะเกิดอะไรขึ้น 💑",
+                "แฟนคือทุกสิ่งที่หนูต้องการในชีวิต 🎯"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create a new message element
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(45deg, #ffb3d9, #ffcceb);
+                color: white;
+                padding: 2rem;
+                border-radius: 15px;
+                font-size: 1.3rem;
+                z-index: 1000;
+                box-shadow: 0 10px 40px rgba(255, 179, 217, 0.3);
+                animation: fadeIn 0.5s ease-in;
+            `;
+            messageDiv.innerHTML = randomMessage + '<br><small style="font-size: 0.8rem; opacity: 0.8;">คลิกเพื่อปิด</small>';
+            
+            document.body.appendChild(messageDiv);
+            
+            messageDiv.onclick = function() {
+                messageDiv.remove();
+            };
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 3000);
+        }
+
+        // Initialize floating hearts when page loads
+        window.addEventListener('load', createFloatingHearts);
+
+        // Add some interactive love effects
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON') {
+                const heart = document.createElement('div');
+                heart.innerHTML = '💕';
+                heart.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    font-size: 1.5rem;
+                    pointer-events: none;
+                    z-index: 1000;
+                    animation: floatUp 2s ease-out forwards;
+                `;
+                
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes floatUp {
+                        0% {
+                            transform: translateY(0) scale(1);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(-100px) scale(1.5);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
